@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bp-primary: #0369A1;
+  --color-bp-secondary: #0EA5E9;
+  --color-bp-accent: #16A34A;
+  --color-bp-amber: #D97706;
+  --color-bp-danger: #DC2626;
+  --color-bp-bg: #F9EFE6;
+  --color-bp-surface: #FFFBF6;
+  --color-bp-border: #E4D0BF;
+  --color-bp-border-active: #E09F7D;
+  --color-bp-ink: #1E242B;
+  --color-bp-muted: #5C5550;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bp-bg);
+    color: var(--color-bp-ink);
+    background-image: radial-gradient(rgba(186, 108, 72, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.6;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-illustration {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+/* Custom slim range slider */
+input[type="range"].bp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EAD8C9;
+  outline: none;
+}
+
+input[type="range"].bp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0369A1;
+  border: 2px solid #FFFBF6;
+  box-shadow: 0 1px 4px rgba(30, 36, 43, 0.25);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].bp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #0284C7;
+}
+
+input[type="range"].bp-slider-green::-webkit-slider-thumb {
+  background: #16A34A;
+}
+
+input[type="range"].bp-slider-green::-webkit-slider-thumb:hover {
+  background: #15803D;
+}
+
+input[type="range"].bp-slider-amber::-webkit-slider-thumb {
+  background: #D97706;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+}
